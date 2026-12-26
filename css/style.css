@@ -1,0 +1,518 @@
+/* Invoker Speed — тёмная тема с орбами */
+
+:root {
+    --bg: #0b0e14;
+    --card: #151a24;
+    --text: #e8eaf0;
+    --muted: #8b93a7;
+    --quas: #3b82f6;
+    --wex: #a855f7;
+    --exort: #f97316;
+    --success: #22c55e;
+    --error: #ef4444;
+    --border: #2a3142;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* Фоновые орбы */
+.bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+}
+
+.orb.quas { background: var(--quas); top: -80px; left: -60px; }
+.orb.wex { background: var(--wex); top: 40%; right: -100px; }
+.orb.exort { background: var(--exort); bottom: -100px; left: 30%; }
+
+header, main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 14, 20, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    background: linear-gradient(90deg, var(--quas), var(--wex), var(--exort));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+nav {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.user-name {
+    color: var(--muted);
+    margin-right: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.btn:hover {
+    border-color: var(--wex);
+    background: #1c2333;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-color: transparent;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+.btn-ghost {
+    background: transparent;
+}
+
+.btn-large {
+    padding: 0.85rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-block {
+    width: 100%;
+    text-align: center;
+}
+
+/* Hero */
+.hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.skills-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.skill-card .combo {
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--exort);
+}
+
+.skill-card .name {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* Auth */
+.auth-box {
+    max-width: 400px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.auth-box h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.auth-form input {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--wex);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.auth-link a {
+    color: var(--quas);
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--error);
+    color: #fca5a5;
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid var(--success);
+    color: #86efac;
+}
+
+/* Game */
+.game-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.game-hud {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.hud-item {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 1.4rem;
+    min-width: 100px;
+}
+
+.hud-item .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+}
+
+.hud-item .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.current-skill {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.skill-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.skill-combo {
+    font-family: monospace;
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    color: var(--exort);
+    font-weight: 700;
+}
+
+.input-area {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+#skill-input {
+    width: 100%;
+    max-width: 320px;
+    padding: 1rem;
+    font-size: 1.6rem;
+    font-family: monospace;
+    letter-spacing: 8px;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+}
+
+#skill-input:focus {
+    outline: none;
+    border-color: var(--wex);
+}
+
+#skill-input:disabled {
+    opacity: 0.5;
+}
+
+.hint {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.game-controls {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.result-panel {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 2rem;
+}
+
+.result-panel h2 {
+    margin-bottom: 0.8rem;
+}
+
+.result-panel p {
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+}
+
+.result-panel strong {
+    color: var(--text);
+    font-size: 1.2rem;
+}
+
+.skills-list {
+    margin-top: 2rem;
+}
+
+.skills-list h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+}
+
+.skills-grid .skill-card {
+    font-size: 0.9rem;
+}
+
+.skills-grid .skill-card .combo {
+    font-size: 1rem;
+}
+
+/* Leaderboard */
+.leaderboard-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.leaderboard-container h1 {
+    text-align: center;
+    margin-bottom: 0.3rem;
+}
+
+.my-best {
+    text-align: center;
+    margin: 1.2rem 0;
+    padding: 0.8rem;
+    background: rgba(124, 58, 237, 0.15);
+    border: 1px solid #7c3aed;
+    border-radius: 10px;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    background: #1c2333;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.leaderboard-table tr:not(:last-child) td {
+    border-bottom: 1px solid var(--border);
+}
+
+.leaderboard-table tr.me {
+    background: rgba(124, 58, 237, 0.12);
+}
+
+.score-cell {
+    font-weight: 700;
+    color: var(--exort);
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    margin: 2rem 0;
+}
+
+.center-btn {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Feedback colors */
+.correct-flash {
+    animation: flash-green 0.3s;
+}
+
+.wrong-flash {
+    animation: flash-red 0.3s;
+}
+
+@keyframes flash-green {
+    0%, 100% { border-color: var(--border); }
+    50% { border-color: var(--success); box-shadow: 0 0 12px rgba(34, 197, 94, 0.4); }
+}
+
+@keyframes flash-red {
+    0%, 100% { border-color: var(--border); }
+    50% { border-color: var(--error); box-shadow: 0 0 12px rgba(239, 68, 68, 0.4); }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+    .game-hud {
+        gap: 0.8rem;
+    }
+    .hud-item {
+        min-width: 80px;
+        padding: 0.6rem 0.8rem;
+    }
+    .hud-item .value {
+        font-size: 1.4rem;
+    }
+}
